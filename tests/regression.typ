@@ -61,6 +61,12 @@
 
 // 14. full page of dots, 1 mm apart: must compile in well under a second
 #grid-paper(size: (21, 29.7), kind: "dot", step: 0.1, major-every: 10)
+#pagebreak()
+
+// 15. Both intervals exceed the grid, so only the first major dot appears.
+#let sparse-dots(every) = grid-paper(size: (5, 2), kind: "dot", step: 0.5, major-every: every)
+#context assert.eq(measure(sparse-dots(12)), measure(sparse-dots(1000)))
+#sparse-dots(1000)
 
 // The cases that must FAIL are not here: a document that cannot compile cannot
 // share a file with documents that must. They live in `tests/errors.sh`, which

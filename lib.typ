@@ -89,15 +89,15 @@
       let len(v) = if is-length(step) { v } else { v * 1cm }
       let coord(v) = if is-length(step) { v } else { v / 1cm }
       let (minor, major) = (0.02cm, 0.035cm)
+      let nib = step * 1e-3
       let row(j, every, radius, paint) = {
-        let nib = step * every * 1e-3
-        let last = calc.quo(nx, every) * every * step
-        line((-nib / 2, j * step), (last + nib / 2, j * step), stroke: (
-          paint: paint,
-          thickness: 2 * radius,
-          cap: "round",
-          dash: (len(nib), len(step * every - nib)),
-        ))
+        let intervals = calc.quo(nx, every)
+        let last = intervals * every * step
+        let stroke = (paint: paint, thickness: 2 * radius, cap: "round")
+        if intervals > 0 {
+          stroke.insert("dash", (len(nib), len(step * every - nib)))
+        }
+        line((-nib / 2, j * step), (last + nib / 2, j * step), stroke: stroke)
       }
       for j in range(0, ny + 1) { row(j, 1, minor, color) }
       // Major dots go on top and cover the minor dot underneath.

@@ -70,3 +70,9 @@ anti-aliasing (dots) or at the crossings (lines). Eyeballed on 2026-10-12:
 
 - [x] `gallery/g1.png … g4.png` match the current output after any code change:
   `typst compile --root .. --format png --ppi 150 gallery/examples.typ gallery/g{p}.png`
+
+## Widely spaced major dots
+
+- [x] On page 15 of `tests/regression.typ`, the only major dot is round and
+  centred on the corner. Increasing the interval from 12 to 1000 keeps the
+  same canvas dimensions. Checked with Typst 0.14.0 and 0.15.1.
